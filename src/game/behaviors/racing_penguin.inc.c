@@ -39,7 +39,6 @@ static void racing_penguin_act_show_init_text(void) {
         o->oPathedPrevWaypointFlags = 0;
 
         o->oAction = RACING_PENGUIN_ACT_PREPARE_FOR_RACE;
-        o->oVelY = 60.0f;
     } else if (response == DIALOG_RESPONSE_NO) {
         o->oAction = RACING_PENGUIN_ACT_WAIT_FOR_MARIO;
         o->oRacingPenguinInitTextCooldown = 60;
@@ -47,16 +46,25 @@ static void racing_penguin_act_show_init_text(void) {
 }
 
 static void racing_penguin_act_prepare_for_race(void) {
-    if (obj_begin_race(TRUE)) {
-		
-        level_control_timer(TIMER_CONTROL_SHOW);
-        level_control_timer(TIMER_CONTROL_START);
-		
-        o->oAction = RACING_PENGUIN_ACT_RACE;
-        o->oForwardVel = 20.0f;
+    if (o->oTimer == 0) {
+        set_mario_npc_dialog(MARIO_DIALOG_STOP);
+        disable_time_stop_including_mario();
     }
 
-    cur_obj_rotate_yaw_toward(0x4000, 2500);
+    if (o->oTimer == 15) {
+        o->oAction = RACING_PENGUIN_ACT_PREPARE_FOR_RACE;
+        o->oVelY = 60.0f;
+    } else if (o->oTimer > 15) {
+        cur_obj_rotate_yaw_toward(0x4000, 2500);
+    }
+
+    if (obj_begin_race(TRUE)) {
+        level_control_timer(TIMER_CONTROL_SHOW);
+        level_control_timer(TIMER_CONTROL_START);
+
+        o->oAction = RACING_PENGUIN_ACT_RACE;
+        o->oForwardVel = 20.0f;        
+    }
 }
 
 static void racing_penguin_act_race(void) {
@@ -114,7 +122,7 @@ static void racing_penguin_act_finish_race(void) {
 
 static void racing_penguin_act_show_final_text(void) {
     if (o->oRacingPenguinFinalTextbox == 0) {
-        if (cur_obj_rotate_yaw_toward(0, 200)) {
+        if (cur_obj_rotate_yaw_toward(0, 200) && o->oTimer >= 270) {
             cur_obj_init_animation_with_sound(3);
             o->oForwardVel = 0.0f;
 
@@ -122,7 +130,6 @@ static void racing_penguin_act_show_final_text(void) {
                 if (o->oRacingPenguinMarioWon) {
                     if (o->oRacingPenguinMarioCheated) {
                         o->oRacingPenguinFinalTextbox = DIALOG_132;
-                        o->oRacingPenguinMarioWon = FALSE;
                     } else {
                         o->oRacingPenguinFinalTextbox = DIALOG_056;
                     }
@@ -146,7 +153,7 @@ static void racing_penguin_act_show_final_text(void) {
         }
     } else if (o->oRacingPenguinMarioWon) {
 
-        spawn_default_star(-7500, -5700, -6550);
+        spawn_default_star(-6550, -4500, -7500);
 
         o->oRacingPenguinMarioWon = FALSE;
     }

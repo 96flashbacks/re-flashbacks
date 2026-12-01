@@ -528,7 +528,7 @@ struct Painting cotmc_painting = {
     /* Floor Status */ 0x00, 0x00 , 0x00 /* which of the painting's nearby special floors Mario's on */,
     /* Ripple Status */ 0x00,
     /* Rotation */ 270.0f,  0.0f,
-    /* Position */ 2989.055908f, -4485.120117f, 5135.359863f,
+    /* Position */ 2097, -4596, 7764,
     /*                         curr   passive     entry */
     /* Ripple Magnitude */     0.0f,    10.0f,    30.0f,
     /* Ripple Decay */         1.0f,     1.0f,    0.98f,
@@ -544,5 +544,5 @@ struct Painting cotmc_painting = {
     /* Ripple Trigger */ RIPPLE_TRIGGER_CONTINUOUS,
     /* Alpha */ 0xFF,
     /* Mario Below */  0x00, 0x00, 0x00, /* Whether or not Mario is below the painting */
-    /* Size */  723.968018f,
+    /* Size */  900,
 };

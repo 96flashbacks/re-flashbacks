@@ -28,7 +28,6 @@ const MacroObject thi_seg7_area_1_macro_objs[] = {
     MACRO_OBJECT               (/*preset*/ macro_wooden_post_1,         /*yaw*/   0, /*pos*/ -5822, -2969,  5822),
     MACRO_OBJECT_WITH_BHV_PARAM(/*preset*/ macro_wooden_signpost,       /*yaw*/  90, /*pos*/  -886, -2559,  6655, /*bhvParam*/ DIALOG_165),
     MACRO_OBJECT_WITH_BHV_PARAM(/*preset*/ macro_wooden_signpost,       /*yaw*/   0, /*pos*/ -2370,  -511,  2320, /*bhvParam*/ DIALOG_166),
-    MACRO_OBJECT               (/*preset*/ macro_box_star_act_2,        /*yaw*/   0, /*pos*/  2600,  3500, -2400),
     MACRO_OBJECT               (/*preset*/ macro_huge_goomba,           /*yaw*/   0, /*pos*/ -3180,  -511,  2080),
     MACRO_OBJECT               (/*preset*/ macro_fly_guy,               /*yaw*/   0, /*pos*/  -300, -2340,  3940),
     MACRO_OBJECT               (/*preset*/ macro_wooden_post_1,         /*yaw*/   0, /*pos*/  -520, -2560,  6660),

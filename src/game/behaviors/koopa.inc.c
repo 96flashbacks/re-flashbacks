@@ -465,11 +465,12 @@ static void koopa_unshelled_update(void) {
 }
 
 /**
- * Wait 50 frames, then play the race starting sound, disable time stop, and
- * optionally begin the timer.
+ * Wait 30 frames, then play the race starting sound, disable time stop, and
+ * optionally begin the timer. Frame count reduced to match the slide penguin's timing.
+ * If KtQ footage disproves this then I don't know what to do. -- Pengu
  */
 s32 obj_begin_race(s32 noTimer) {
-    if (o->oTimer == 50) {
+    if (o->oTimer == 30) {
         cur_obj_play_sound_2(SOUND_GENERAL_RACE_GUN_SHOT);
 
         if (!noTimer) {
@@ -483,7 +484,7 @@ s32 obj_begin_race(s32 noTimer) {
         // Unfreeze mario and disable time stop to begin the race
         set_mario_npc_dialog(MARIO_DIALOG_STOP);
         disable_time_stop_including_mario();
-    } else if (o->oTimer > 50) {
+    } else if (o->oTimer > 30) {
         return TRUE;
     }
 
