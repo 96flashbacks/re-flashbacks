@@ -13,7 +13,7 @@ const MacroObject ccm_seg7_area_1_macro_objs[] = {
     MACRO_OBJECT_WITH_BHV_PARAM(/*preset*/ macro_wooden_signpost,             /*yaw*/ 270, /*pos*/ -1060,  2560, -1840, /*bhvParam*/ DIALOG_087),
     MACRO_OBJECT               (/*preset*/ macro_coin_line_vertical_flying,   /*yaw*/   0, /*pos*/  -180,  3100, -1480),
     MACRO_OBJECT               (/*preset*/ macro_yellow_coin_1,               /*yaw*/   0, /*pos*/  3560,  1977,  -280),
-    MACRO_OBJECT               (/*preset*/ macro_yellow_coin_1,               /*yaw*/  67, /*pos*/ -1942,  1145,  1678),
+    MACRO_OBJECT               (/*preset*/ macro_yellow_coin_1,               /*yaw*/  67, /*pos*/ -1942,  1110,  1678),
     MACRO_OBJECT               (/*preset*/ macro_coin_line_horizontal,        /*yaw*/  90, /*pos*/ -1020,   646, -2706),
     MACRO_OBJECT               (/*preset*/ macro_coin_line_horizontal,        /*yaw*/  93, /*pos*/ -1460,  -888, -3933),
     MACRO_OBJECT               (/*preset*/ macro_coin_arrow,                  /*yaw*/  75, /*pos*/ -2586, -4889, -4093),

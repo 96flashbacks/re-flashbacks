@@ -8322,6 +8322,11 @@ BAD_RETURN(s32) cutscene_dialog_move_mario_shoulder(struct Camera *c) {
     approach_f32_asymptotic_bool(&c->pos[1], pos[1], 0.05f);
     c->pos[0] = pos[0];
     c->pos[2] = pos[2];
+
+    if (dist <= 185) {
+        sStatusFlags |= CAM_FLAG_SMOOTH_MOVEMENT;
+        set_handheld_shake(HAND_CAM_SHAKE_CUTSCENE);
+    }
 }
 
 /**

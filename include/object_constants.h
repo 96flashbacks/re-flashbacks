@@ -945,6 +945,14 @@
     #define PENGUIN_ANIM_WALK 0
     #define PENGUIN_ANIM_IDLE 3
 
+/* Tuxie's Mother */
+    #define TUXIES_MOTHER_BP_FIRST_RESCUE 0
+    #define TUXIES_MOTHER_BP_SECOND_RESCUE 1
+
+/* Tuxie (Baby Penguin) */
+    #define TUXIE_BP_FIRST_RESCUE 0
+    #define TUXIE_BP_SECOND_RESCUE 1
+
 /* Racing Penguin */
     /* oAction */
     #define RACING_PENGUIN_ACT_WAIT_FOR_MARIO   0
