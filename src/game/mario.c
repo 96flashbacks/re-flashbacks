@@ -869,10 +869,6 @@ static u32 set_mario_action_airborne(struct MarioState *m, u32 action, u32 actio
                 m->forwardVel = 32.0f;
             }
             break;
-
-        case ACT_JUMP_KICK:
-            m->vel[1] = 20.0f;
-            break;
     }
 
     m->peakHeight = m->pos[1];
