@@ -126,6 +126,7 @@ s32 mario_update_punch_sequence(struct MarioState *m) {
             }
             break;
 
+#ifndef DECEMBER
         case 9:
             play_mario_action_sound(m, SOUND_MARIO_PUNCH_HOO, 1);
             set_mario_animation(m, MARIO_ANIM_BREAKDANCE);
@@ -139,6 +140,7 @@ s32 mario_update_punch_sequence(struct MarioState *m) {
                 set_mario_action(m, crouchEndAction, 0);
             }
             break;
+#endif
     }
 
     return FALSE;

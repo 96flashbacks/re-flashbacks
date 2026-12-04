@@ -1238,9 +1238,6 @@ s32 act_riding_shell_ground(struct MarioState *m) {
     }
 
     adjust_sound_for_speed(m);
-#if ENABLE_RUMBLE
-    reset_rumble_timers();
-#endif
     return FALSE;
 }
 
@@ -1344,9 +1341,6 @@ s32 act_burning_ground(struct MarioState *m) {
     }
 
     m->marioBodyState->eyeState = MARIO_EYES_DEAD;
-#if ENABLE_RUMBLE
-    reset_rumble_timers();
-#endif
     return FALSE;
 }
 
@@ -1361,10 +1355,6 @@ void common_slide_action(struct MarioState *m, u32 endAction, u32 airAction, s32
 
     vec3f_copy(pos, m->pos);
     play_sound(SOUND_MOVING_TERRAIN_SLIDE + m->terrainSoundAddend, m->marioObj->header.gfx.cameraToObject);
-
-#if ENABLE_RUMBLE
-    reset_rumble_timers();
-#endif
 
     adjust_sound_for_speed(m);
 
@@ -1459,11 +1449,16 @@ s32 act_crouch_slide(struct MarioState *m) {
     }
 
     if (m->input & INPUT_B_PRESSED) {
-        if (m->forwardVel >= 10.0f) {
-            return set_mario_action(m, ACT_SLIDE_KICK, 0);
-        } else {
-            return set_mario_action(m, ACT_MOVE_PUNCHING, 0x0009);
-        }
+		
+		#ifndef DECEMBER
+			if (m->forwardVel >= 10.0f) {
+				return set_mario_action(m, ACT_SLIDE_KICK, 0);
+			} else {
+				return set_mario_action(m, ACT_MOVE_PUNCHING, 0x0009);
+			}
+		#else
+			return set_mario_action(m, ACT_MOVE_PUNCHING, 0x0009);
+		#endif
     }
 
     if (m->input & INPUT_A_PRESSED) {
@@ -1481,9 +1476,6 @@ s32 act_crouch_slide(struct MarioState *m) {
 
 s32 act_slide_kick_slide(struct MarioState *m) {
     if (m->input & INPUT_A_PRESSED) {
-#if ENABLE_RUMBLE
-        queue_rumble_data(5, 80);
-#endif
         return set_jumping_action(m, ACT_FORWARD_ROLLOUT, 0);
     }
 
@@ -1513,9 +1505,6 @@ s32 act_slide_kick_slide(struct MarioState *m) {
 s32 stomach_slide_action(struct MarioState *m, u32 stopAction, u32 airAction, s32 animation) {
     if (m->actionTimer == 5) {
         if (!(m->input & INPUT_ABOVE_SLIDE) && (m->input & (INPUT_A_PRESSED | INPUT_B_PRESSED))) {
-#if ENABLE_RUMBLE
-            queue_rumble_data(5, 80);
-#endif
             return drop_and_set_mario_action(
                 m, m->forwardVel >= 0.0f ? ACT_FORWARD_ROLLOUT : ACT_BACKWARD_ROLLOUT, 0);
         }
@@ -1549,9 +1538,6 @@ s32 act_hold_stomach_slide(struct MarioState *m) {
 
 s32 act_dive_slide(struct MarioState *m) {
     if (!(m->input & INPUT_ABOVE_SLIDE) && (m->input & (INPUT_A_PRESSED | INPUT_B_PRESSED))) {
-#if ENABLE_RUMBLE
-        queue_rumble_data(5, 80);
-#endif
         return set_mario_action(m, m->forwardVel > 0.0f ? ACT_FORWARD_ROLLOUT : ACT_BACKWARD_ROLLOUT,
                                 0);
     }
@@ -1626,12 +1612,6 @@ s32 act_hard_backward_ground_kb(struct MarioState *m) {
     if (animFrame == 43 && m->health < 0x100) {
         set_mario_action(m, ACT_DEATH_ON_BACK, 0);
     }
-
-#ifndef VERSION_JP
-    if (animFrame == 54 && m->prevAction == ACT_SPECIAL_DEATH_EXIT) {
-        play_sound(SOUND_MARIO_MAMA_MIA, m->marioObj->header.gfx.cameraToObject);
-    }
-#endif
 
     if (animFrame == 69) {
         play_mario_landing_sound_once(m, SOUND_ACTION_TERRAIN_LANDING);
