@@ -99,6 +99,7 @@ enum WarpNodes {
     WARP_NODE_37,
     WARP_NODE_38,
     WARP_NODE_3A = 0x3A,
+	WARP_NODE_3B = 0x3B,
     WARP_NODE_64 = 0x64,
     WARP_NODE_65,
     WARP_NODE_66,
