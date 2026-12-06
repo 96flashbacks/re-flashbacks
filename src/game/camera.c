@@ -881,7 +881,7 @@ void pan_ahead_of_player(struct Camera *c) {
 s16 find_in_bounds_yaw_wdw_bob_thi(Vec3f pos, Vec3f origin, s16 yaw) {
     switch (gCurrLevelArea) {
         case AREA_WDW_MAIN:
-            yaw = clamp_positions_and_find_yaw(pos, origin, 4508.f, -3739.f, 4508.f, -3739.f);
+            yaw = clamp_positions_and_find_yaw(pos, origin, 4508.f, -5439.f, 6632.f, -3739.f);
             break;
         case AREA_BOB:
             yaw = clamp_positions_and_find_yaw(pos, origin, 8000.f, -8000.f, 7050.f, -8000.f);
