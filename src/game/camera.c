@@ -952,7 +952,11 @@ s32 update_8_directions_camera(struct Camera *c, Vec3f focus, Vec3f pos) {
 void radial_camera_move(struct Camera *c) {
     s16 maxAreaYaw = DEGREES(60);
     s16 minAreaYaw = DEGREES(-60);
-    s16 rotateSpeed = 0x1000;
+	#ifdef DECEMBER
+	    s16 rotateSpeed = 0x0400;
+	#else
+        s16 rotateSpeed = 0x1000;
+	#endif
     s16 avoidYaw;
     s32 avoidStatus;
     UNUSED s16 unused1 = 0;
