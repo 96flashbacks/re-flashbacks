@@ -51,7 +51,11 @@ ALIGNED8 static const Texture flame_seg3_texture_0301AB20[] = {
 // 0x0301B320 - 0x0301B3B0
 const Gfx flame_seg3_dl_0301B320[] = {
     gsSPClearGeometryMode(G_LIGHTING | G_SHADING_SMOOTH),
+#ifdef DECEMBER
+    gsDPSetEnvColor(255, 00, 0, 200),
+#else
     gsDPSetEnvColor(255, 50, 0, 200),
+#endif
     gsDPSetCombineMode(G_CC_FADEA, G_CC_FADEA),
     gsDPSetTile(G_IM_FMT_IA, G_IM_SIZ_16b, 0, 0, G_TX_LOADTILE, 0, G_TX_CLAMP, 5, G_TX_NOLOD, G_TX_CLAMP, 5, G_TX_NOLOD),
     gsDPLoadSync(),
