@@ -41,8 +41,14 @@ void fire_bar_act_0(void) {
 }
 
 void fire_bar_act_1(void) {
+#ifdef DECEMBER
+    fire_bar_spawn_flames(0x5500);
+    fire_bar_spawn_flames(0);
+    fire_bar_spawn_flames(-0x5500);
+#else
     fire_bar_spawn_flames(0);
     fire_bar_spawn_flames(-0x8000);
+#endif
     o->oAngleVelYaw = 0;
     o->oMoveAngleYaw = 0;
     o->oAction = 2;
